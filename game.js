@@ -13,7 +13,7 @@ let lives = 3;
 let level = 1;
 let animationId;
 
-// Player (Pikachu)
+// Player (Female Character)
 const player = {
     x: canvas.width / 2 - 25,
     y: canvas.height - 80,
@@ -48,122 +48,219 @@ let enemyBullets = [];
 const enemyBulletSpeed = 3;
 const enemyShootChance = 0.001;
 
-// Draw Pikachu-style player
+// Draw pixel-art female player character
 function drawPlayer() {
-    // Body (yellow circle)
-    ctx.fillStyle = '#FFD700';
-    ctx.beginPath();
-    ctx.arc(player.x + player.width / 2, player.y + player.height / 2, player.width / 2, 0, Math.PI * 2);
-    ctx.fill();
-    
-    // Ears (triangles)
-    ctx.fillStyle = '#FFD700';
-    ctx.beginPath();
-    ctx.moveTo(player.x + 10, player.y + 10);
-    ctx.lineTo(player.x + 5, player.y - 10);
-    ctx.lineTo(player.x + 15, player.y + 5);
-    ctx.fill();
-    
-    ctx.beginPath();
-    ctx.moveTo(player.x + player.width - 10, player.y + 10);
-    ctx.lineTo(player.x + player.width - 5, player.y - 10);
-    ctx.lineTo(player.x + player.width - 15, player.y + 5);
-    ctx.fill();
-    
-    // Ear tips (black)
-    ctx.fillStyle = '#000';
-    ctx.beginPath();
-    ctx.moveTo(player.x + 10, player.y);
-    ctx.lineTo(player.x + 5, player.y - 10);
-    ctx.lineTo(player.x + 12, player.y - 5);
-    ctx.fill();
-    
-    ctx.beginPath();
-    ctx.moveTo(player.x + player.width - 10, player.y);
-    ctx.lineTo(player.x + player.width - 5, player.y - 10);
-    ctx.lineTo(player.x + player.width - 12, player.y - 5);
-    ctx.fill();
-    
+    const px = player.x;
+    const py = player.y;
+    const pixelSize = 2;
+
+    // Helper function to draw a pixel
+    function drawPixel(x, y, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(px + x * pixelSize, py + y * pixelSize, pixelSize, pixelSize);
+    }
+
+    // Colors
+    const skin = '#FDBCB4';
+    const darkSkin = '#F4A79D';
+    const hair = '#5C4033';
+    const darkHair = '#3E2723';
+    const black = '#000000';
+    const white = '#FFFFFF';
+    const dress = '#FF69B4';
+    const darkDress = '#FF1493';
+
+    // Female character pixel art (25x25 grid)
+    // Hair bun (top)
+    drawPixel(10, 0, darkHair); drawPixel(11, 0, darkHair); drawPixel(12, 0, darkHair); drawPixel(13, 0, darkHair); drawPixel(14, 0, darkHair);
+    drawPixel(9, 1, darkHair); drawPixel(10, 1, hair); drawPixel(11, 1, hair); drawPixel(12, 1, hair); drawPixel(13, 1, hair); drawPixel(14, 1, hair); drawPixel(15, 1, darkHair);
+    drawPixel(9, 2, darkHair); drawPixel(10, 2, hair); drawPixel(11, 2, hair); drawPixel(12, 2, hair); drawPixel(13, 2, hair); drawPixel(14, 2, hair); drawPixel(15, 2, darkHair);
+    drawPixel(10, 3, darkHair); drawPixel(11, 3, darkHair); drawPixel(12, 3, darkHair); drawPixel(13, 3, darkHair); drawPixel(14, 3, darkHair);
+
+    // Hair sides
+    drawPixel(7, 4, darkHair); drawPixel(8, 4, darkHair); drawPixel(9, 4, darkHair);
+    drawPixel(15, 4, darkHair); drawPixel(16, 4, darkHair); drawPixel(17, 4, darkHair);
+    drawPixel(6, 5, darkHair); drawPixel(7, 5, hair); drawPixel(8, 5, hair);
+    drawPixel(16, 5, hair); drawPixel(17, 5, hair); drawPixel(18, 5, darkHair);
+    drawPixel(6, 6, darkHair); drawPixel(7, 6, hair);
+    drawPixel(17, 6, hair); drawPixel(18, 6, darkHair);
+
+    // Face outline and skin
+    for (let x = 9; x <= 15; x++) {
+        drawPixel(x, 4, skin);
+    }
+    for (let x = 9; x <= 16; x++) {
+        drawPixel(x, 5, skin);
+    }
+    for (let x = 8; x <= 16; x++) {
+        drawPixel(x, 6, skin);
+    }
+    for (let y = 7; y <= 10; y++) {
+        for (let x = 7; x <= 17; x++) {
+            drawPixel(x, y, skin);
+        }
+    }
+
     // Eyes
-    ctx.fillStyle = '#000';
-    ctx.beginPath();
-    ctx.arc(player.x + 15, player.y + 20, 3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(player.x + 35, player.y + 20, 3, 0, Math.PI * 2);
-    ctx.fill();
-    
-    // Cheeks (red circles)
-    ctx.fillStyle = '#FF6B6B';
-    ctx.beginPath();
-    ctx.arc(player.x + 8, player.y + 28, 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(player.x + 42, player.y + 28, 5, 0, Math.PI * 2);
-    ctx.fill();
-    
-    // Mouth
-    ctx.strokeStyle = '#000';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(player.x + 25, player.y + 30, 8, 0, Math.PI);
-    ctx.stroke();
+    drawPixel(9, 7, black); drawPixel(10, 7, black);
+    drawPixel(14, 7, black); drawPixel(15, 7, black);
+    drawPixel(9, 8, black); drawPixel(10, 8, white);
+    drawPixel(14, 8, white); drawPixel(15, 8, black);
+
+    // Nose
+    drawPixel(12, 9, darkSkin);
+
+    // Mouth (smile)
+    drawPixel(10, 10, black); drawPixel(11, 10, black); drawPixel(12, 10, black); drawPixel(13, 10, black); drawPixel(14, 10, black);
+
+    // Neck
+    drawPixel(10, 11, skin); drawPixel(11, 11, skin); drawPixel(12, 11, skin); drawPixel(13, 11, skin); drawPixel(14, 11, skin);
+
+    // Dress/Body
+    for (let x = 8; x <= 16; x++) {
+        drawPixel(x, 12, darkDress);
+    }
+    for (let y = 13; y <= 18; y++) {
+        for (let x = 7; x <= 17; x++) {
+            drawPixel(x, y, dress);
+        }
+    }
+    // Dress outline
+    drawPixel(6, 13, darkDress); drawPixel(18, 13, darkDress);
+    drawPixel(6, 14, darkDress); drawPixel(18, 14, darkDress);
+    drawPixel(5, 15, darkDress); drawPixel(19, 15, darkDress);
+    drawPixel(5, 16, darkDress); drawPixel(19, 16, darkDress);
+    drawPixel(6, 17, darkDress); drawPixel(18, 17, darkDress);
+    drawPixel(7, 18, darkDress); drawPixel(17, 18, darkDress);
+
+    // Arms
+    drawPixel(5, 13, skin); drawPixel(5, 14, skin);
+    drawPixel(19, 13, skin); drawPixel(19, 14, skin);
+    drawPixel(4, 14, skin); drawPixel(4, 15, skin);
+    drawPixel(20, 14, skin); drawPixel(20, 15, skin);
+
+    // Dress bottom
+    for (let x = 8; x <= 16; x++) {
+        drawPixel(x, 19, darkDress);
+    }
+
+    // Legs/Feet
+    drawPixel(9, 20, skin); drawPixel(10, 20, skin);
+    drawPixel(14, 20, skin); drawPixel(15, 20, skin);
+    drawPixel(9, 21, black); drawPixel(10, 21, black);
+    drawPixel(14, 21, black); drawPixel(15, 21, black);
 }
 
-// Draw enemy (alien-style)
+// Draw enemy (5 different female characters)
 function drawEnemy(enemy) {
-    ctx.fillStyle = enemy.color;
-    
-    // Body
-    ctx.beginPath();
-    ctx.arc(enemy.x + enemyWidth / 2, enemy.y + enemyHeight / 2, enemyWidth / 2.5, 0, Math.PI * 2);
-    ctx.fill();
-    
+    const ex = enemy.x;
+    const ey = enemy.y;
+    const pixelSize = 2;
+
+    // Helper function to draw a pixel
+    function drawPixel(x, y, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(ex + x * pixelSize, ey + y * pixelSize, pixelSize, pixelSize);
+    }
+
+    // 5 different female character types
+    const type = enemy.type || 0;
+
+    // Common colors
+    const black = '#000000';
+    const white = '#FFFFFF';
+    const skin = '#FDBCB4';
+
+    // Type-specific colors (hair and dress)
+    const characterColors = [
+        { hair: '#8B4513', hairDark: '#654321', dress: '#FF1493', dressDark: '#C71585' },  // Brown hair, pink dress
+        { hair: '#FFD700', hairDark: '#DAA520', dress: '#9370DB', dressDark: '#7B68EE' },  // Blonde hair, purple dress
+        { hair: '#FF6347', hairDark: '#DC143C', dress: '#00CED1', dressDark: '#008B8B' },  // Red hair, cyan dress
+        { hair: '#000000', hairDark: '#000000', dress: '#32CD32', dressDark: '#228B22' },  // Black hair, green dress
+        { hair: '#DDA0DD', hairDark: '#BA55D3', dress: '#FFA500', dressDark: '#FF8C00' }   // Purple hair, orange dress
+    ];
+
+    const colors = characterColors[type % 5];
+
+    // Female character pixel art (20x17 grid)
+    // Hair (top)
+    for (let x = 7; x <= 12; x++) {
+        drawPixel(x, 0, colors.hairDark);
+    }
+    for (let x = 6; x <= 13; x++) {
+        drawPixel(x, 1, colors.hair);
+    }
+    drawPixel(5, 2, colors.hairDark); drawPixel(6, 2, colors.hair); drawPixel(7, 2, colors.hair);
+    drawPixel(12, 2, colors.hair); drawPixel(13, 2, colors.hair); drawPixel(14, 2, colors.hairDark);
+
+    // Face
+    for (let x = 8; x <= 11; x++) {
+        drawPixel(x, 2, skin);
+    }
+    drawPixel(5, 3, colors.hairDark); drawPixel(6, 3, colors.hair);
+    drawPixel(13, 3, colors.hair); drawPixel(14, 3, colors.hairDark);
+    for (let x = 7; x <= 12; x++) {
+        drawPixel(x, 3, skin);
+    }
+
+    for (let y = 4; y <= 7; y++) {
+        drawPixel(5, y, colors.hairDark);
+        drawPixel(14, y, colors.hairDark);
+        for (let x = 6; x <= 13; x++) {
+            drawPixel(x, y, skin);
+        }
+    }
+
     // Eyes
-    ctx.fillStyle = '#fff';
-    ctx.beginPath();
-    ctx.arc(enemy.x + 12, enemy.y + 12, 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(enemy.x + 28, enemy.y + 12, 5, 0, Math.PI * 2);
-    ctx.fill();
-    
-    // Pupils
-    ctx.fillStyle = '#000';
-    ctx.beginPath();
-    ctx.arc(enemy.x + 12, enemy.y + 12, 2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(enemy.x + 28, enemy.y + 12, 2, 0, Math.PI * 2);
-    ctx.fill();
-    
-    // Antennae
-    ctx.strokeStyle = enemy.color;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(enemy.x + 10, enemy.y);
-    ctx.lineTo(enemy.x + 5, enemy.y - 8);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(enemy.x + 30, enemy.y);
-    ctx.lineTo(enemy.x + 35, enemy.y - 8);
-    ctx.stroke();
-    
-    // Antennae balls
-    ctx.fillStyle = enemy.color;
-    ctx.beginPath();
-    ctx.arc(enemy.x + 5, enemy.y - 8, 3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(enemy.x + 35, enemy.y - 8, 3, 0, Math.PI * 2);
-    ctx.fill();
+    drawPixel(7, 5, black); drawPixel(8, 5, black);
+    drawPixel(11, 5, black); drawPixel(12, 5, black);
+    drawPixel(7, 6, black); drawPixel(8, 6, white);
+    drawPixel(11, 6, white); drawPixel(12, 6, black);
+
+    // Mouth
+    drawPixel(8, 7, black); drawPixel(9, 7, black); drawPixel(10, 7, black); drawPixel(11, 7, black);
+
+    // Neck
+    for (let x = 8; x <= 11; x++) {
+        drawPixel(x, 8, skin);
+    }
+
+    // Dress
+    for (let x = 7; x <= 12; x++) {
+        drawPixel(x, 9, colors.dressDark);
+    }
+    for (let y = 10; y <= 14; y++) {
+        for (let x = 6; x <= 13; x++) {
+            drawPixel(x, y, colors.dress);
+        }
+    }
+    // Dress outline
+    drawPixel(5, 10, colors.dressDark); drawPixel(14, 10, colors.dressDark);
+    drawPixel(5, 11, colors.dressDark); drawPixel(14, 11, colors.dressDark);
+    drawPixel(4, 12, colors.dressDark); drawPixel(15, 12, colors.dressDark);
+    drawPixel(4, 13, colors.dressDark); drawPixel(15, 13, colors.dressDark);
+    drawPixel(5, 14, colors.dressDark); drawPixel(14, 14, colors.dressDark);
+
+    // Arms
+    drawPixel(4, 10, skin); drawPixel(4, 11, skin);
+    drawPixel(15, 10, skin); drawPixel(15, 11, skin);
+    drawPixel(3, 11, skin); drawPixel(3, 12, skin);
+    drawPixel(16, 11, skin); drawPixel(16, 12, skin);
+
+    // Dress bottom
+    for (let x = 6; x <= 13; x++) {
+        drawPixel(x, 15, colors.dressDark);
+    }
+
+    // Legs
+    drawPixel(7, 16, skin); drawPixel(8, 16, skin);
+    drawPixel(11, 16, skin); drawPixel(12, 16, skin);
 }
 
-// Initialize enemies
+// Initialize enemies (5 different female characters)
 function createEnemies() {
     enemies = [];
-    const colors = ['#FF6B9D', '#C44569', '#FFA502', '#FF6348'];
-    
+
     for (let row = 0; row < enemyRows; row++) {
         for (let col = 0; col < enemyCols; col++) {
             enemies.push({
@@ -172,7 +269,7 @@ function createEnemies() {
                 width: enemyWidth,
                 height: enemyHeight,
                 alive: true,
-                color: colors[row % colors.length]
+                type: (row * enemyCols + col) % 5  // 5 different character types
             });
         }
     }
@@ -212,7 +309,7 @@ function updateBullets() {
         bullet.y -= bulletSpeed;
         return bullet.y > 0;
     });
-    
+
     enemyBullets = enemyBullets.filter(bullet => {
         bullet.y += enemyBulletSpeed;
         return bullet.y < canvas.height;
@@ -222,16 +319,16 @@ function updateBullets() {
 // Update enemies
 function updateEnemies() {
     let hitEdge = false;
-    
+
     enemies.forEach(enemy => {
         if (!enemy.alive) return;
-        
+
         enemy.x += enemySpeed * enemyDirection;
-        
+
         if (enemy.x <= 0 || enemy.x + enemy.width >= canvas.width) {
             hitEdge = true;
         }
-        
+
         // Random shooting
         if (Math.random() < enemyShootChance) {
             enemyBullets.push({
@@ -240,7 +337,7 @@ function updateEnemies() {
             });
         }
     });
-    
+
     if (hitEdge) {
         enemyDirection *= -1;
         enemies.forEach(enemy => {
@@ -259,7 +356,7 @@ function checkCollisions() {
                 bullet.x + bulletWidth > enemy.x &&
                 bullet.y < enemy.y + enemy.height &&
                 bullet.y + bulletHeight > enemy.y) {
-                
+
                 enemy.alive = false;
                 bullets.splice(bulletIndex, 1);
                 score += 10;
@@ -267,29 +364,29 @@ function checkCollisions() {
             }
         });
     });
-    
+
     // Enemy bullets hitting player
     enemyBullets.forEach((bullet, bulletIndex) => {
         if (bullet.x < player.x + player.width &&
             bullet.x + bulletWidth > player.x &&
             bullet.y < player.y + player.height &&
             bullet.y + bulletHeight > player.y) {
-            
+
             enemyBullets.splice(bulletIndex, 1);
             lives--;
             updateLives();
-            
+
             if (lives <= 0) {
                 gameOver();
             }
         }
     });
-    
+
     // Check if all enemies are destroyed
     if (enemies.every(enemy => !enemy.alive)) {
         nextLevel();
     }
-    
+
     // Check if enemies reached player
     enemies.forEach(enemy => {
         if (enemy.alive && enemy.y + enemy.height >= player.y) {
@@ -303,7 +400,7 @@ function draw() {
     // Clear canvas
     ctx.fillStyle = '#1a1a2e';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    
+
     // Draw stars background
     ctx.fillStyle = '#fff';
     for (let i = 0; i < 50; i++) {
@@ -311,17 +408,17 @@ function draw() {
         const y = (i * 197.3) % canvas.height;
         ctx.fillRect(x, y, 2, 2);
     }
-    
+
     // Draw player
     drawPlayer();
-    
+
     // Draw enemies
     enemies.forEach(enemy => {
         if (enemy.alive) {
             drawEnemy(enemy);
         }
     });
-    
+
     // Draw bullets
     bullets.forEach(drawBullet);
     enemyBullets.forEach(drawEnemyBullet);
@@ -330,13 +427,13 @@ function draw() {
 // Game loop
 function gameLoop() {
     if (!gameRunning) return;
-    
+
     updatePlayer();
     updateBullets();
     updateEnemies();
     checkCollisions();
     draw();
-    
+
     animationId = requestAnimationFrame(gameLoop);
 }
 
@@ -349,17 +446,17 @@ function startGame() {
     bullets = [];
     enemyBullets = [];
     enemySpeed = 1;
-    
+
     updateScore();
     updateLives();
     updateLevel();
-    
+
     createEnemies();
-    
+
     document.getElementById('startBtn').style.display = 'none';
     document.getElementById('restartBtn').style.display = 'inline-block';
     document.getElementById('gameOver').style.display = 'none';
-    
+
     gameLoop();
 }
 
@@ -377,7 +474,7 @@ function nextLevel() {
 function gameOver() {
     gameRunning = false;
     cancelAnimationFrame(animationId);
-    
+
     document.getElementById('finalScore').textContent = score;
     document.getElementById('gameOver').style.display = 'flex';
 }
@@ -398,7 +495,7 @@ function updateLevel() {
 // Keyboard controls
 document.addEventListener('keydown', (e) => {
     if (!gameRunning) return;
-    
+
     if (e.key === 'ArrowLeft') {
         player.moveLeft = true;
     }
@@ -432,6 +529,75 @@ document.getElementById('restartBtn').addEventListener('click', () => {
 document.getElementById('playAgainBtn').addEventListener('click', () => {
     cancelAnimationFrame(animationId);
     startGame();
+});
+
+// Mobile touch controls
+const leftBtn = document.getElementById('leftBtn');
+const rightBtn = document.getElementById('rightBtn');
+const shootBtn = document.getElementById('shootBtn');
+
+// Left button
+leftBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    if (!gameRunning) return;
+    player.moveLeft = true;
+});
+leftBtn.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    player.moveLeft = false;
+});
+leftBtn.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    if (!gameRunning) return;
+    player.moveLeft = true;
+});
+leftBtn.addEventListener('mouseup', (e) => {
+    e.preventDefault();
+    player.moveLeft = false;
+});
+leftBtn.addEventListener('mouseleave', () => {
+    player.moveLeft = false;
+});
+
+// Right button
+rightBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    if (!gameRunning) return;
+    player.moveRight = true;
+});
+rightBtn.addEventListener('touchend', (e) => {
+    e.preventDefault();
+    player.moveRight = false;
+});
+rightBtn.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    if (!gameRunning) return;
+    player.moveRight = true;
+});
+rightBtn.addEventListener('mouseup', (e) => {
+    e.preventDefault();
+    player.moveRight = false;
+});
+rightBtn.addEventListener('mouseleave', () => {
+    player.moveRight = false;
+});
+
+// Shoot button
+shootBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    if (!gameRunning) return;
+    bullets.push({
+        x: player.x + player.width / 2 - bulletWidth / 2,
+        y: player.y
+    });
+});
+shootBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!gameRunning) return;
+    bullets.push({
+        x: player.x + player.width / 2 - bulletWidth / 2,
+        y: player.y
+    });
 });
 
 // Initial draw
